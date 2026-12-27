@@ -1,0 +1,9 @@
+# Automatic HTTPS reverse proxy. Set SITE_ADDRESS in .env, e.g.
+#   SITE_ADDRESS=store.example.com          (your own domain, once you buy it)
+#   SITE_ADDRESS=yourname.duckdns.org       (free DuckDNS subdomain pointing at this server)
+#   SITE_ADDRESS=203-0-113-10.sslip.io      (free name for IP 203.0.113.10, no signup)
+#   SITE_ADDRESS=:80                        (plain http, for testing only)
+{$SITE_ADDRESS} {
+	encode gzip
+	reverse_proxy store:8000
+}

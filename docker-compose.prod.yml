@@ -1,0 +1,26 @@
+# Production: the app + Caddy (automatic HTTPS).  Usage:  cp .env.example .env  (edit)  &&  docker compose -f docker-compose.prod.yml up -d --build
+services:
+  store:
+    build: .
+    restart: unless-stopped
+    environment:
+      STORE_TIMEZONE: ${STORE_TIMEZONE:-Asia/Kolkata}
+      COOKIE_SECURE: "1"
+      UI_TEXT: ${UI_TEXT:-original}
+    volumes: ["store-data:/data"]
+    expose: ["8000"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [store]
+volumes:
+  store-data:
+  caddy-data:
+  caddy-config:
