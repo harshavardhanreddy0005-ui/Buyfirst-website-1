@@ -1,0 +1,6 @@
+git init -b main
+git add .
+git status
+git commit -m "Store Management (Python edition)"
+git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
+git push -u origin main
